@@ -28,7 +28,7 @@ Stored in a private folder of the application, only readable by it:
 | **Open-Meteo** (`open-meteo.com`, optional) | The city name you type to search, then the coordinates (about 1 km precision) of the city you choose | Weather on the clock screen. Used only if you choose a city; Home Assistant can provide the weather instead |
 | **Servers hosting cover art** | The request for each cover image, from the TV | Show covers. The addresses come from your Music Assistant server |
 
-Communications with your own servers use the address and security you configured: prefer `https://` addresses. Plain `http://` is accepted on your home network only and sends the data in clear on that network.
+Communications with your own servers use the address and security you configured: prefer `https://` addresses. A plain `http://` address sends your data, including your sign-in details, unencrypted over the networks it crosses. For Home Assistant, the app accepts `http://` on your home network only. For Music Assistant, it does not restrict it: use `https://` for any server reached outside your home network.
 
 The application does **not** send data to its developer, to LG, or to any advertiser. It has no analytics, crash reporting or tracking. It does not read your contacts, camera, microphone or files.
 
@@ -84,7 +84,7 @@ Conservé dans un dossier privé de l'application, lisible par elle seule :
 | **Open-Meteo** (`open-meteo.com`, facultatif) | Le nom de la ville que vous tapez pour chercher, puis les coordonnées (précision d'environ 1 km) de la ville choisie | Météo sur l'écran de l'horloge. Utilisé seulement si vous choisissez une ville ; Home Assistant peut fournir la météo à la place |
 | **Serveurs hébergeant les pochettes** | La demande de chaque image de pochette, depuis la TV | Afficher les pochettes. Les adresses viennent de votre serveur Music Assistant |
 
-Les échanges avec vos propres serveurs utilisent l'adresse et la sécurité que vous avez configurées : préférez les adresses `https://`. Le `http://` simple n'est accepté que sur votre réseau domestique et envoie les données en clair sur ce réseau.
+Les échanges avec vos propres serveurs utilisent l'adresse et la sécurité que vous avez configurées : préférez les adresses `https://`. Une adresse en `http://` simple envoie vos données, identifiants compris, sans chiffrement sur les réseaux traversés. Pour Home Assistant, l'application n'accepte le `http://` que sur votre réseau domestique. Pour Music Assistant, elle ne le restreint pas : utilisez `https://` pour tout serveur joint en dehors de chez vous.
 
 L'application n'envoie **aucune** donnée à son développeur, à LG ni à un annonceur. Elle n'a ni statistiques, ni rapport de plantage, ni suivi. Elle ne lit ni vos contacts, ni la caméra, ni le micro, ni vos fichiers.
 
