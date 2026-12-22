@@ -6,7 +6,8 @@ A player for LG webOS TVs that plays the music of **your own Music Assistant ser
 
 - Application id: `com.musiconlan.player`
 - Documentation: [English](docs/USER_MANUAL.md) · [Français](docs/MANUEL_UTILISATEUR.md)
-- License: GPL-3.0-only (see [LICENSE](LICENSE))
+- Privacy policy: [PRIVACY.md](PRIVACY.md) (English and French)
+- License: GPL-3.0-only (see [LICENSE](LICENSE)) · third-party components: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)
 
 ## Requirements
 
