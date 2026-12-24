@@ -1,8 +1,8 @@
-# Music On LAN — User manual
+# Music Assistant TV Player — User manual
 
-Version 0.6.12 · LG TV (tested on webOS 5.x and 2.x)
+Version 0.7.0 · LG TV (tested on webOS 5.x and 2.x)
 
-Music On LAN turns your LG TV into a player for your Music Assistant server:
+Music Assistant TV Player turns your LG TV into a player for your Music Assistant server:
 it plays the music, shows the cover and the lyrics, and controls your Home Assistant lights.
 
 **Contents**: [Installation](#1-installation) · [Configuration](#2-configuration) · [Use](#3-use) · [FAQ](#4-faq)
@@ -11,7 +11,54 @@ it plays the music, shows the cover and the lyrics, and controls your Home Assis
 
 ## 1. Installation
 
-Install **Music On LAN** from the **LG Content Store** on your TV, then open it. You need a **Music Assistant** server on the same network as the TV: the application provides no music, it plays the music of your server.
+The application is not on the LG Content Store. It is installed with the TV's **developer mode**, from a computer.
+
+### What you need
+
+- An LG TV running webOS 5.x, or webOS 2.x (new support: the TV picks a lighter version by itself, and the screensavers are less fluid there). webOS 3.x and 4.x are not validated yet; webOS 1.x is not supported.
+- A **Music Assistant** server on the same network as the TV.
+- A computer with **Node.js** and LG's **webOS CLI** tools (`ares-*`).
+- An LG developer account (free).
+- Optional: **Home Assistant**, for the weather and the light scenes.
+
+### Prepare the TV
+
+1. Install the **Developer Mode** application from the LG Content Store.
+2. Open it and sign in with your LG developer account.
+3. Turn on **Dev Mode Status**; the TV restarts.
+4. Open the application again and turn on **Key Server**. Note the TV's IP address and the passphrase shown.
+
+### Prepare the computer
+
+```powershell
+npm install -g @webos-tools/cli
+```
+
+```powershell
+ares-setup-device
+```
+
+Add the TV (any name you like, its IP address, port `9922`, user `prisoner`), then fetch the key with the passphrase:
+
+```powershell
+ares-novacom --device TV_NAME --getkey
+```
+
+### Install the application
+
+With the `.ipk` file provided:
+
+```powershell
+ares-install -d TV_NAME path\to\com.musicassistant.tvplayer.dev.ipk
+```
+
+```powershell
+ares-launch -d TV_NAME com.musicassistant.tvplayer.dev
+```
+
+The application then appears in the TV's list of applications.
+
+> **Important**: the developer mode session is time-limited. Extend it regularly in the Developer Mode application, otherwise the TV removes development applications.
 
 ---
 
@@ -23,7 +70,7 @@ Each time the application opens, five steps are checked:
 
 | Step | Meaning |
 | --- | --- |
-| Music On LAN | The application is ready |
+| Music Assistant TV Player | The application is ready |
 | Music Assistant server | The server is configured |
 | Home Assistant server | **Ready**, **Not connected** or **Not configured** (optional, never blocks) |
 | Sendspin | The audio link is established |
@@ -40,7 +87,7 @@ The first time, there are two ways:
 
 The password is only used to obtain an access token.
 
-Each TV appears in Music Assistant under its own name, in the form `MoL-LG-Player_[TV name]`.
+Each TV appears in Music Assistant under its own name, in the form `MA-LG-player_[TV name]`.
 
 ### 2.3 Settings
 
@@ -49,12 +96,12 @@ Open the settings with the button at the top right, next to the time.
 | Section | Content |
 | --- | --- |
 | **Connections** | Music Assistant, Home Assistant |
-| **Display** | **Modern** or **Classic** style, screen dimming after inactivity (5, 10, 2 minutes or never), **audio spectrum screensaver** (yes/no) and the delay before it starts (1, 2, 5, 10 or 15 minutes). It appears while music plays, with the time, date, title and artist. **Screensaver style** offers twelve drawings: Mirror, Sun, Sonar, Mountains, Horizontal bars, Vinyl, Spectrogram, Bubbles, Stacked ridges, Pulse, Night city and Karaoke (previous, current and next lyric lines). **Alternate styles** (never by default, or every 1, 3, 5 or 10 minutes) moves to the next style. **Spectrum sync** (−0.3 to +0.3 s) fine-tunes the timing with the sound. Any remote key closes it. To start it by hand, select the **artwork** on the player screen and press OK |
+| **Display** | **Modern** or **Classic** style, **launch intro** (yes/no, applied at the next start; also not played with reduced animations), **reduced animations**, screen dimming after inactivity (5, 10, 2 minutes or never), **screensaver** (yes/no), which shows an audio spectrum. When on, its settings appear below: **Delay before start** (1, 2, 5, 10 or 15 minutes), **Style**, **Alternate styles** and **Spectrum sync**. It appears while music plays, with the time, date, title and artist. **Style** offers twelve drawings: Mirror, Sun, Sonar, Mountains, Horizontal bars, Vinyl, Spectrogram, Bubbles, Stacked ridges, Pulse, Night city and Karaoke (previous, current and next lyric lines). **Alternate styles** (never by default, or every 1, 3, 5 or 10 minutes) moves to the next style. **Spectrum sync** (−60.0 to +60.0 s, with "-" and "+"; presses in quick succession go faster) fine-tunes the timing with the sound. Any remote key closes it. To start it by hand, select the **artwork** on the player screen and press OK |
 | **Date and weather** | Date and time format, weather icon, temperature, source (Open-Meteo with a city, or Home Assistant) |
-| **Light scenes** | Lights of each scene (needs Home Assistant connected) |
-| **Accessibility** | Text size, reduced animations, enhanced contrast |
+| **Light Scene** | Lights of each scene (needs Home Assistant connected) |
+| **Accessibility** | Text size, enhanced contrast |
 | **Language and region** | Automatic, French, English, Spanish, German, Italian, Portuguese (Brazil) |
-| **Help and maintenance** | Cards for the TV, the application and the servers, state of the services, **Refresh states** button (runs the checks again without leaving the settings), logs, diagnostics, reset |
+| **Help and maintenance** | Cards for the TV, the application and the servers, check for updates, state of the services, **Refresh** button in the Music Assistant server card (runs the checks again without leaving the settings), logs, diagnostics, reset |
 
 ### 2.4 Home Assistant (optional)
 
@@ -64,9 +111,9 @@ Open the settings with the button at the top right, next to the time.
 
 With an `http` address, the password travels unencrypted on your network.
 
-### 2.5 Light scenes
+### 2.5 Light Scene
 
-In **Settings > Light scenes**, tick the lights of each of the four scenes:
+In **Settings > Light Scene**, choose a scene, then tick its lights. Four scenes are provided:
 
 - **Ambiance**: colors taken from the cover, to the rhythm of the music. Five settings, shown when the Ambiance tab is selected, adapt the effect to your taste (they apply immediately, even while the scene is running):
   - **Sound range**: *Automatic* adapts the intensity of the light to the track, from its quiet parts to its loudest, so the rhythm shows better; *Fixed* keeps a constant scale.
@@ -76,20 +123,30 @@ In **Settings > Light scenes**, tick the lights of each of the four scenes:
   - **When the music is paused**: keep a soft light, or the last level.
 - **Party**, **Cinema**, **Night**: preset lighting.
 
+You can have **10 scenes at most**:
+
+- **New scene**: a name (typed or picked from the list), an icon, one to eight of 30 colors, a maximum brightness (5 to 100%), and optionally following the rhythm of the music: the five rhythm settings then appear, specific to that scene. Then tick its lights.
+- **Home Assistant scenes**: adds a scene made in Home Assistant, with its own settings. Only scenes made of lights are accepted, and all their lights must be available.
+- **Change** and **Remove** act on the selected scene. Ambiance cannot be removed; **Restore the original scenes** brings back Party, Cinema and Night.
+
 Before a scene is turned on, the TV remembers the state of each light and restores it when the scene is turned off. The color of a light that was off at the start cannot be restored.
 
 > **Do not choose bulbs that are already driven by Music Assistant's Hue plugin.** Two commands on the same bulbs get in each other's way: the colors jump and the original state is restored badly. Keep the scenes for lights that Music Assistant does not control (or first turn off the Hue synchronization for those bulbs).
 
-### 2.6 Information
+### 2.6 Information and updates (beta version)
 
 **Settings > Help and maintenance** starts with four cards:
 
 - **Your LG TV**: webOS version, model, the TV's IP address and the profile used by the application (modern, legacy or safe, chosen automatically from what the TV can do).
-- **Music On LAN**: installed version and the button for this manual (the manual is shown in French when the interface is in French, and in English for any other language).
+- **Music Assistant TV Player**: installed version, the button to check for updates and the button for this manual (the manual is shown in French when the interface is in French, and in English for any other language).
 - **Music Assistant server**: state (Connected, Disconnected or Not configured), address, Music Assistant port, the name used to log in, SendSpin port, the state of SendSpin and of the local audio bridge (active or inactive), the player name as Music Assistant sees it, the number of players detected by Music Assistant and the pairing code of this player (only shown when you press **Show pairing**, and hidden again as soon as you change section).
 - **Home Assistant**: state, address and the name used.
 
 The name of a server only appears while the TV is connected to it. For Music Assistant, it is remembered at login: if the card says "Not recorded" while you are connected, log in once more (**Settings > Connections**) so that it shows.
+
+In **Settings > Help and maintenance**, choose **Check for updates**. The TV reads the list of versions published on GitHub, only at that moment. It does not download or install anything. A message says either that you have the latest version, or that an update is available.
+
+If a new version is available, download its `.ipk` file on your computer and install it as the first time (`ares-install` command). Your settings are kept.
 
 ---
 
@@ -97,7 +154,7 @@ The name of a server only appears while the TV is connected to it. For Music Ass
 
 ### 3.1 The player screen
 
-On the left: cover, title, progress and controls (favorite, shuffle, previous, play/pause, next, repeat, volume and mute). The volume bar follows the TV's volume.
+On the left: cover, title, progress and controls (favorite, shuffle, previous, play/pause, next, repeat, autoplay ∞, volume and mute). The volume bar follows the TV's volume. Autoplay lets Music Assistant complete the queue by itself: it is off at the first launch, one press turns it on, and it stays unavailable while repeat is on.
 
 On the right, the tabs:
 
@@ -105,7 +162,7 @@ On the right, the tabs:
 | --- | --- |
 | **Queue** | See the coming tracks; play now, play next, remove, save the queue |
 | **Lyrics** | Synchronized lyrics when they are available |
-| **Discover** | For you, favorites, tracks, artists, albums, playlists and search (tracks, artists, albums and playlists, in the library and at your music providers; from Favorites, in your favorites only) |
+| **Discover** | For you, favorites, tracks, artists, albums, playlists and search (tracks, artists, albums and playlists, in the library and at your music providers; from Favorites, in your favorites only) . Selecting a track, artist, album or playlist offers: play now (replaces the queue), play next, add to queue, or add to a playlist (existing or new) |
 | **Speakers** | Transfer playback or group players |
 | **Home Assistant** | Turn a light scene on or off (greyed out if Home Assistant is not connected) |
 
@@ -141,7 +198,7 @@ Check the server address and that port `8927` can be reached from the TV.
 **The "Launch" button does not appear.**
 Look at which step stays pending. Check that Music Assistant is running, then restart the application.
 
-**The Home Assistant tab and "Light scenes" are greyed out.**
+**The "Light Scene" tab and setting are greyed out; selecting them shows a message.**
 Home Assistant is not configured or does not answer. Check **Settings > Connections**.
 
 **The colors of my lights jump during a scene.**
@@ -155,6 +212,9 @@ No source offers any for those tracks.
 
 **The transfer to a speaker fails.**
 The speaker must be able to reach the address of the audio file provided by Music Assistant. This depends on the configuration of your server.
+
+**The application has disappeared from the TV.**
+The developer mode session has expired. Turn it on again, then reinstall the `.ipk` file.
 
 **How do I erase everything?**
 **Settings > Help and maintenance > Reset configuration**. The server address and the accesses are erased; the player identity, the pairing and the language are kept.
