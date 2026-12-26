@@ -1,8 +1,8 @@
-# Music Assistant TV Player — User manual
+# Music On LAN — User manual
 
 Version 0.9.0 · LG TV (tested on webOS 5.x and 2.x)
 
-Music Assistant TV Player turns your LG TV into a player for your Music Assistant server:
+Music On LAN turns your LG TV into a player for your Music Assistant server:
 it plays the music, shows the cover and the lyrics, and controls your Home Assistant lights.
 
 **Contents**: [Installation](#1-installation) · [Configuration](#2-configuration) · [Use](#3-use) · [FAQ](#4-faq)
@@ -11,54 +11,7 @@ it plays the music, shows the cover and the lyrics, and controls your Home Assis
 
 ## 1. Installation
 
-The application is not on the LG Content Store. It is installed with the TV's **developer mode**, from a computer.
-
-### What you need
-
-- An LG TV running webOS 5.x, or webOS 2.x (new support: the TV picks a lighter version by itself, and the screensavers are less fluid there). webOS 3.x and 4.x are not validated yet; webOS 1.x is not supported.
-- A **Music Assistant** server on the same network as the TV.
-- A computer with **Node.js** and LG's **webOS CLI** tools (`ares-*`).
-- An LG developer account (free).
-- Optional: **Home Assistant**, for the weather and the light scenes.
-
-### Prepare the TV
-
-1. Install the **Developer Mode** application from the LG Content Store.
-2. Open it and sign in with your LG developer account.
-3. Turn on **Dev Mode Status**; the TV restarts.
-4. Open the application again and turn on **Key Server**. Note the TV's IP address and the passphrase shown.
-
-### Prepare the computer
-
-```powershell
-npm install -g @webos-tools/cli
-```
-
-```powershell
-ares-setup-device
-```
-
-Add the TV (any name you like, its IP address, port `9922`, user `prisoner`), then fetch the key with the passphrase:
-
-```powershell
-ares-novacom --device TV_NAME --getkey
-```
-
-### Install the application
-
-With the `.ipk` file provided:
-
-```powershell
-ares-install -d TV_NAME path\to\com.musicassistant.tvplayer.dev.ipk
-```
-
-```powershell
-ares-launch -d TV_NAME com.musicassistant.tvplayer.dev
-```
-
-The application then appears in the TV's list of applications.
-
-> **Important**: the developer mode session is time-limited. Extend it regularly in the Developer Mode application, otherwise the TV removes development applications.
+Install **Music On LAN** from the **LG Content Store** on your TV, then open it. You need a **Music Assistant** server on the same network as the TV: the application provides no music, it plays the music of your server.
 
 ---
 
@@ -70,7 +23,7 @@ Each time the application opens, five steps are checked:
 
 | Step | Meaning |
 | --- | --- |
-| Music Assistant TV Player | The application is ready |
+| Music On LAN | The application is ready |
 | Music Assistant server | The server is configured |
 | Home Assistant server | **Ready**, **Not connected** or **Not configured** (optional, never blocks) |
 | Sendspin | The audio link is established |
@@ -87,7 +40,7 @@ The first time, there are two ways:
 
 The password is only used to obtain an access token.
 
-Each TV appears in Music Assistant under its own name, in the form `MA-LG-player_[TV name]`.
+Each TV appears in Music Assistant under its own name, in the form `MoL-LG-Player_[TV name]`.
 
 ### 2.3 Settings
 
@@ -101,7 +54,7 @@ Open the settings with the button at the top right, next to the time.
 | **Light Scene** | Lights of each scene (needs Home Assistant connected) |
 | **Accessibility** | Text size, enhanced contrast |
 | **Language and region** | Automatic, French, English, Spanish, German, Italian, Portuguese (Brazil), Russian, Turkish, Indonesian, Vietnamese, Polish, Dutch, Hungarian, Simplified Chinese, Japanese, Korean |
-| **Help and maintenance** | Cards for the TV, the application and the servers, check for updates, state of the services, **Refresh** button in the Music Assistant server card (runs the checks again without leaving the settings), logs, diagnostics, diagnostic report, reset |
+| **Help and maintenance** | Cards for the TV, the application and the servers, state of the services, **Refresh** button in the Music Assistant server card (runs the checks again without leaving the settings), logs, diagnostics, diagnostic report, reset |
 
 ### Diagnostic report
 
@@ -168,20 +121,16 @@ Before a scene is turned on, the TV remembers the state of each light and restor
 
 > **Do not choose bulbs that are already driven by Music Assistant's Hue plugin.** Two commands on the same bulbs get in each other's way: the colors jump and the original state is restored badly. Keep the scenes for lights that Music Assistant does not control (or first turn off the Hue synchronization for those bulbs).
 
-### 2.6 Information and updates (beta version)
+### 2.6 Information
 
 **Settings > Help and maintenance** starts with four cards:
 
 - **Your LG TV**: webOS version, model, the TV's IP address and the profile used by the application (modern, legacy or safe, chosen automatically from what the TV can do).
-- **Music Assistant TV Player**: installed version, the button to check for updates and the button for this manual (the manual is shown in French when the interface is in French, and in English for any other language).
+- **Music On LAN**: installed version and the button for this manual (the manual is shown in French when the interface is in French, and in English for any other language).
 - **Music Assistant server**: state (Connected, Disconnected or Not configured), address, Music Assistant port, the name used to log in, SendSpin port, the state of SendSpin and of the local audio bridge (active or inactive), the player name as Music Assistant sees it, the number of players detected by Music Assistant and the pairing code of this player (only shown when you press **Show pairing**, and hidden again as soon as you change section).
 - **Home Assistant**: state, address and the name used.
 
 The name of a server only appears while the TV is connected to it. For Music Assistant, it is remembered at login: if the card says "Not recorded" while you are connected, log in once more (**Settings > Connections**) so that it shows.
-
-In **Settings > Help and maintenance**, choose **Check for updates**. The TV reads the list of versions published on GitHub, only at that moment. It does not download or install anything. A message says either that you have the latest version, or that an update is available.
-
-If a new version is available, download its `.ipk` file on your computer and install it as the first time (`ares-install` command). Your settings are kept.
 
 ---
 
@@ -247,9 +196,6 @@ No source offers any for those tracks.
 
 **The transfer to a speaker fails.**
 The speaker must be able to reach the address of the audio file provided by Music Assistant. This depends on the configuration of your server.
-
-**The application has disappeared from the TV.**
-The developer mode session has expired. Turn it on again, then reinstall the `.ipk` file.
 
 **How do I erase everything?**
 **Settings > Help and maintenance > Reset configuration**. The server address and the accesses are erased; the player identity, the pairing and the language are kept.
