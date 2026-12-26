@@ -1,10 +1,10 @@
 # Music On LAN: Privacy policy
 
-*Version of 2026-12-22. English first, [version française plus bas](#politique-de-confidentialité).*
+*Version of 2026-12-25. English first, [version française plus bas](#politique-de-confidentialité).*
 
 Music On LAN is an application for LG webOS TVs. It plays the music of **your own Music Assistant server** on your local network. This page says what the application keeps, what it sends and to whom.
 
-**In short:** the application has no account, no advertising, no analytics and no tracking. Its developer receives nothing. Your data stays on your TV and goes only to the servers you choose.
+**In short:** the application has no account, no advertising, no analytics and no tracking. Its developer receives nothing, unless you decide to e-mail a diagnostic report yourself. Your data stays on your TV and goes only to the servers you choose.
 
 ## What stays on your TV
 
@@ -19,6 +19,16 @@ Stored in a private folder of the application, only readable by it:
 
 **To erase it:** *Settings > Help and maintenance > Reset configuration* erases the server address and the accesses (the player identity, the pairing and the language are kept).
 
+- **Error log:** the last errors and start-up events (60 lines at most), so that a crash leaves a trace. Addresses, names and keys are removed before a line is written.
+
+## Diagnostic report (only if you ask for it)
+
+*Settings > Help and maintenance > Diagnostic report* builds a report about the TV, the application, the connection to your servers (including whether the TV is wired or on Wi-Fi, without the network name, and how the audio arrived during the last playback) and its performance, and shows it to you. It holds no password, no key, no pairing code, no user name, no TV name, no light or scene name, no music title and no city; addresses are left out. The log lines are added only when the report has a point to check or an error.
+
+Nothing is sent by the application. If you choose *Send to developer*, the TV opens a temporary page on your local network, shown as a QR code: you download the report on your phone or computer and attach it to an e-mail yourself. The page closes when you leave the window, and after 10 minutes at most; the report is then forgotten by the TV. The connection to this page is not encrypted (`http`).
+
+If you send that e-mail, the developer receives your e-mail address with it. The e-mail is deleted as soon as the report has been saved from it. The report, which does not identify you, is kept without a set time limit, to fix problems.
+
 ## What the application sends, and to whom
 
 | To | What | Why |
@@ -30,7 +40,7 @@ Stored in a private folder of the application, only readable by it:
 
 Communications with your own servers use the address and security you configured: prefer `https://` addresses. A plain `http://` address sends your data, including your sign-in details, unencrypted over the networks it crosses. For Home Assistant, the app accepts `http://` on your home network only. For Music Assistant, it does not restrict it: use `https://` for any server reached outside your home network.
 
-The application does **not** send data to its developer, to LG, or to any advertiser. It has no analytics, crash reporting or tracking. It does not read your contacts, camera, microphone or files.
+The application does **not** send data by itself to its developer, to LG, or to any advertiser. It has no analytics, automatic crash reporting or tracking. It does not read your contacts, camera, microphone or files.
 
 ## Music and content
 
@@ -46,7 +56,7 @@ The application is a general-purpose music player and does not knowingly collect
 
 ## Your rights and contact
 
-Because the developer receives no personal data, there is no account to access, correct or delete on the developer's side. You control your data from the TV (reset) and from your own servers. For a question about this policy, contact the developer through the project page: <https://github.com/JustKidding49/Music-On-Lan>.
+The developer holds no account and no personal data about you: an e-mail you send with a report is deleted once the report is saved. You control your data from the TV (reset) and from your own servers. For a question about this policy, contact the developer through the project page: <https://github.com/JustKidding49/Music-On-Lan>.
 
 ## Changes
 
@@ -56,11 +66,11 @@ If the application's data use changes, this policy is updated before the new ver
 
 # Politique de confidentialité
 
-*Version du 22 décembre 2026.*
+*Version du 25 décembre 2026.*
 
 Music On LAN est une application pour TV LG webOS. Elle lit la musique de **votre propre serveur Music Assistant**, sur votre réseau local. Cette page indique ce que l'application conserve, ce qu'elle envoie et à qui.
 
-**En résumé :** l'application n'a ni compte, ni publicité, ni statistiques, ni suivi. Son développeur ne reçoit rien. Vos données restent sur votre TV et ne vont que vers les serveurs que vous choisissez.
+**En résumé :** l'application n'a ni compte, ni publicité, ni statistiques, ni suivi. Son développeur ne reçoit rien, sauf si vous décidez de lui envoyer vous-même un rapport de diagnostic par e-mail. Vos données restent sur votre TV et ne vont que vers les serveurs que vous choisissez.
 
 ## Ce qui reste sur votre TV
 
@@ -75,6 +85,16 @@ Conservé dans un dossier privé de l'application, lisible par elle seule :
 
 **Pour effacer :** *Réglages > Aide et maintenance > Réinitialiser la configuration* efface l'adresse du serveur et les accès (l'identité du lecteur, l'appairage et la langue sont conservés).
 
+- **Journal d'erreurs :** les dernières erreurs et les événements de démarrage (60 lignes au plus), pour qu'un plantage laisse une trace. Les adresses, les noms et les clés sont retirés avant l'écriture.
+
+## Rapport de diagnostic (seulement si vous le demandez)
+
+*Réglages > Aide et maintenance > Rapport de diagnostic* établit un rapport sur la TV, l'application, la liaison avec vos serveurs (dont filaire ou Wi-Fi, sans le nom du réseau, et comment le son est arrivé pendant la dernière lecture) et ses performances, et vous le montre. Il ne contient ni mot de passe, ni clé, ni code d'appairage, ni identifiant, ni nom de la TV, ni nom de lumière ou de scène, ni titre de musique, ni ville ; les adresses sont absentes. Les lignes du journal ne sont ajoutées que si le rapport a un point à vérifier ou une erreur.
+
+L'application n'envoie rien. Si vous choisissez *Envoyer au développeur*, la TV ouvre une page temporaire sur votre réseau local, présentée par un code QR : vous téléchargez le rapport sur votre téléphone ou votre ordinateur et vous le joignez vous-même à un e-mail. La page se ferme quand vous quittez la fenêtre, et au plus tard après 10 minutes ; la TV oublie alors le rapport. La liaison avec cette page n'est pas chiffrée (`http`).
+
+Si vous envoyez cet e-mail, le développeur reçoit avec lui votre adresse e-mail. L'e-mail est supprimé dès que le rapport en a été enregistré. Le rapport, qui ne vous identifie pas, est conservé sans durée limite, pour corriger les problèmes.
+
 ## Ce que l'application envoie, et à qui
 
 | Vers | Quoi | Pourquoi |
@@ -86,7 +106,7 @@ Conservé dans un dossier privé de l'application, lisible par elle seule :
 
 Les échanges avec vos propres serveurs utilisent l'adresse et la sécurité que vous avez configurées : préférez les adresses `https://`. Une adresse en `http://` simple envoie vos données, identifiants compris, sans chiffrement sur les réseaux traversés. Pour Home Assistant, l'application n'accepte le `http://` que sur votre réseau domestique. Pour Music Assistant, elle ne le restreint pas : utilisez `https://` pour tout serveur joint en dehors de chez vous.
 
-L'application n'envoie **aucune** donnée à son développeur, à LG ni à un annonceur. Elle n'a ni statistiques, ni rapport de plantage, ni suivi. Elle ne lit ni vos contacts, ni la caméra, ni le micro, ni vos fichiers.
+L'application n'envoie **aucune** donnée d'elle-même à son développeur, à LG ni à un annonceur. Elle n'a ni statistiques, ni rapport de plantage automatique, ni suivi. Elle ne lit ni vos contacts, ni la caméra, ni le micro, ni vos fichiers.
 
 ## Musique et contenus
 
@@ -102,7 +122,7 @@ L'application est un lecteur de musique généraliste et ne collecte pas sciemme
 
 ## Vos droits et contact
 
-Le développeur ne recevant aucune donnée personnelle, il n'y a pas de compte à consulter, corriger ou supprimer chez lui. Vous gardez la main depuis la TV (réinitialisation) et depuis vos propres serveurs. Pour une question sur cette politique, contactez le développeur via la page du projet : <https://github.com/JustKidding49/Music-On-Lan>.
+Le développeur ne détient ni compte ni donnée personnelle sur vous : un e-mail que vous envoyez avec un rapport est supprimé une fois le rapport enregistré. Vous gardez la main depuis la TV (réinitialisation) et depuis vos propres serveurs. Pour une question sur cette politique, contactez le développeur via la page du projet : <https://github.com/JustKidding49/Music-On-Lan>.
 
 ## Modifications
 

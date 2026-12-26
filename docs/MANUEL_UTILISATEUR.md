@@ -1,6 +1,6 @@
 # Music Assistant TV Player — Manuel utilisateur
 
-Version 0.7.1 · TV LG (testée sur webOS 5.x et 2.x)
+Version 0.8.0 · TV LG (testée sur webOS 5.x et 2.x)
 
 Music Assistant TV Player transforme votre TV LG en lecteur de votre serveur Music Assistant :
 elle joue la musique, affiche la pochette et les paroles, et pilote vos lumières Home Assistant.
@@ -97,11 +97,21 @@ Ouvrez les réglages avec le bouton en haut à droite, à côté de l’heure.
 | --- | --- |
 | **Connexions** | Music Assistant, Home Assistant |
 | **Affichage** | Style d’interface **Moderne** ou **Classique**, **intro de lancement** (oui/non, prise en compte au prochain démarrage ; non jouée non plus avec les animations réduites), **animations réduites**, atténuation de l’écran après inactivité (5, 10, 2 minutes ou jamais), **écran de veille** (oui/non), qui affiche un spectre audio. Sur « oui », ses réglages apparaissent dessous : **Délai avant déclenchement** (1, 2, 5, 10 ou 15 minutes), **Style**, **Alterner les styles** et **Synchro du spectre**. Il s’affiche si une musique joue, avec l’heure, la date, le titre et l’artiste. **Style** propose douze dessins : Miroir, Soleil, Sonar, Montagnes, Barres couchées, Vinyle, Spectrogramme, Bulles, Crêtes empilées, Pulsation, Ville de nuit et Karaoké (ligne de paroles précédente, en cours et suivante). **Alterner les styles** (jamais par défaut, ou toutes les 1, 3, 5 ou 10 minutes) passe au style suivant. **Synchro du spectre** (−60,0 à +60,0 s, avec « - » et « + » ; des appuis rapprochés accélèrent le réglage) affine le calage sur le son. Une touche de la télécommande le ferme. Pour le lancer à la main, sélectionnez la **jaquette** sur l’écran du lecteur et appuyez sur OK |
-| **Date et météo** | Format de la date et de l’heure, icône météo, température, source (Open-Meteo avec une ville, ou Home Assistant) |
+| **Date et météo** | Format de la date et de l’heure, icône météo, température, source (Open-Meteo avec une ville, ou Home Assistant). Données météo : [Open-Meteo.com](https://open-meteo.com/), sous licence CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) |
 | **Light Scene** | Lumières de chaque scène (nécessite Home Assistant connecté) |
 | **Accessibilité** | Taille du texte, contraste renforcé |
 | **Langue et région** | Automatique, français, anglais, espagnol, allemand, italien, portugais (Brésil) |
-| **Aide et maintenance** | Fiches de la TV, de l’application et des serveurs, recherche de mise à jour, état des services, bouton **Actualiser** dans la fiche du serveur Music Assistant (relance les vérifications sans quitter les réglages), journaux, diagnostic, réinitialisation |
+| **Aide et maintenance** | Fiches de la TV, de l’application et des serveurs, recherche de mise à jour, état des services, bouton **Actualiser** dans la fiche du serveur Music Assistant (relance les vérifications sans quitter les réglages), journaux, diagnostic, rapport de diagnostic, réinitialisation |
+
+### Rapport de diagnostic
+
+**Réglages > Aide et maintenance > Rapport de diagnostic** vérifie la TV, l'application, le serveur et le son, puis affiche un rapport en anglais. Il ne lance aucune lecture et ne contient ni mot de passe ni adresse.
+
+Pour l'envoyer au développeur, choisissez **Envoyer au développeur** : scannez le code QR avec un téléphone connecté au même réseau, téléchargez le rapport, puis joignez-le à un e-mail pour support.musiconlan@gmail.com. La page se ferme quand vous quittez la fenêtre.
+
+Le rapport dit aussi comment le son est arrivé pendant la dernière lecture (réseau stable ou irrégulier) : écoutez d'abord quelques minutes avant de le demander.
+
+Si le démarrage échoue ou reste bloqué plus de 30 secondes, un bouton **Diag** apparaît sur l'écran de démarrage : il ouvre le même rapport.
 
 ### 2.4 Home Assistant (facultatif)
 

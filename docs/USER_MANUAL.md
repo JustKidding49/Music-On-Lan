@@ -1,6 +1,6 @@
 # Music Assistant TV Player — User manual
 
-Version 0.7.1 · LG TV (tested on webOS 5.x and 2.x)
+Version 0.8.0 · LG TV (tested on webOS 5.x and 2.x)
 
 Music Assistant TV Player turns your LG TV into a player for your Music Assistant server:
 it plays the music, shows the cover and the lyrics, and controls your Home Assistant lights.
@@ -97,11 +97,21 @@ Open the settings with the button at the top right, next to the time.
 | --- | --- |
 | **Connections** | Music Assistant, Home Assistant |
 | **Display** | **Modern** or **Classic** style, **launch intro** (yes/no, applied at the next start; also not played with reduced animations), **reduced animations**, screen dimming after inactivity (5, 10, 2 minutes or never), **screensaver** (yes/no), which shows an audio spectrum. When on, its settings appear below: **Delay before start** (1, 2, 5, 10 or 15 minutes), **Style**, **Alternate styles** and **Spectrum sync**. It appears while music plays, with the time, date, title and artist. **Style** offers twelve drawings: Mirror, Sun, Sonar, Mountains, Horizontal bars, Vinyl, Spectrogram, Bubbles, Stacked ridges, Pulse, Night city and Karaoke (previous, current and next lyric lines). **Alternate styles** (never by default, or every 1, 3, 5 or 10 minutes) moves to the next style. **Spectrum sync** (−60.0 to +60.0 s, with "-" and "+"; presses in quick succession go faster) fine-tunes the timing with the sound. Any remote key closes it. To start it by hand, select the **artwork** on the player screen and press OK |
-| **Date and weather** | Date and time format, weather icon, temperature, source (Open-Meteo with a city, or Home Assistant) |
+| **Date and weather** | Date and time format, weather icon, temperature, source (Open-Meteo with a city, or Home Assistant). Weather data by [Open-Meteo.com](https://open-meteo.com/), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) |
 | **Light Scene** | Lights of each scene (needs Home Assistant connected) |
 | **Accessibility** | Text size, enhanced contrast |
 | **Language and region** | Automatic, French, English, Spanish, German, Italian, Portuguese (Brazil) |
-| **Help and maintenance** | Cards for the TV, the application and the servers, check for updates, state of the services, **Refresh** button in the Music Assistant server card (runs the checks again without leaving the settings), logs, diagnostics, reset |
+| **Help and maintenance** | Cards for the TV, the application and the servers, check for updates, state of the services, **Refresh** button in the Music Assistant server card (runs the checks again without leaving the settings), logs, diagnostics, diagnostic report, reset |
+
+### Diagnostic report
+
+**Settings > Help and maintenance > Diagnostic report** checks the TV, the application, the server and the sound, then shows a report in English. It plays nothing and holds no password and no address.
+
+To send it to the developer, choose **Send to developer**: scan the QR code with a phone on the same network, download the report, then attach it to an e-mail to support.musiconlan@gmail.com. The page closes when you leave the window.
+
+The report also says how the audio arrived during the last playback (network steady or irregular): listen for a few minutes before asking for it.
+
+If the start-up fails or stays blocked for more than 30 seconds, a **Diag** button appears on the start screen: it opens the same report.
 
 ### 2.4 Home Assistant (optional)
 

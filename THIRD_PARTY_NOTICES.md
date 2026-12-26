@@ -55,6 +55,10 @@ SOFTWARE.
 - **@stablelib/poly1305** and **@stablelib/x25519** include code derived from **TweetNaCl.js** (<https://tweetnacl.js.org>, public domain, written by Dmitry Chestnykh, Devi Mandiri, AndSDev, derived from TweetNaCl by Bernard van Gastel, Daniel J. Bernstein, Peter Schwabe, Sjaak Smetsers, Tanja Lange and Wesley Janssen).
 - **@stablelib/poly1305** also includes **Poly1305-donna** by Andrew Moon (<https://github.com/floodyberry/poly1305-donna>, MIT or public domain).
 
+## QR code of the diagnostic report
+
+qrcode-generator 1.4.4, Copyright (c) 2009 Kazuhiko Arase, MIT license (text above). Source: <https://github.com/kazuhikoarase/qrcode-generator>. The word "QR Code" is a registered trademark of DENSO WAVE INCORPORATED.
+
 ## Provided by the TV, not included
 
 The webos-service module and the web engine are provided by LG webOS on the TV.
@@ -66,3 +70,6 @@ lamejs (LGPL-3.0) is used only by a development tool on the computer and is not 
 ## Names
 
 "Music Assistant" and "Home Assistant" are names of their respective projects; "LG" and "webOS" are trademarks of LG Electronics. Music On LAN is an independent project, not affiliated with or endorsed by them. These names are used only to describe compatibility.
+## Weather data
+
+The weather shown with a chosen city comes from [Open-Meteo.com](https://open-meteo.com/), used under the Creative Commons Attribution 4.0 International licence (<https://creativecommons.org/licenses/by/4.0/>). The application rounds the temperature and turns the weather code into an icon. No Open-Meteo code is included in the package.
