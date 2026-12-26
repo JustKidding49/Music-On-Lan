@@ -1,6 +1,6 @@
 # Music Assistant TV Player — User manual
 
-Version 0.8.0 · LG TV (tested on webOS 5.x and 2.x)
+Version 0.9.0 · LG TV (tested on webOS 5.x and 2.x)
 
 Music Assistant TV Player turns your LG TV into a player for your Music Assistant server:
 it plays the music, shows the cover and the lyrics, and controls your Home Assistant lights.
@@ -100,7 +100,7 @@ Open the settings with the button at the top right, next to the time.
 | **Date and weather** | Date and time format, weather icon, temperature, source (Open-Meteo with a city, or Home Assistant). Weather data by [Open-Meteo.com](https://open-meteo.com/), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) |
 | **Light Scene** | Lights of each scene (needs Home Assistant connected) |
 | **Accessibility** | Text size, enhanced contrast |
-| **Language and region** | Automatic, French, English, Spanish, German, Italian, Portuguese (Brazil) |
+| **Language and region** | Automatic, French, English, Spanish, German, Italian, Portuguese (Brazil), Russian, Turkish, Indonesian, Vietnamese, Polish, Dutch, Hungarian, Simplified Chinese, Japanese, Korean |
 | **Help and maintenance** | Cards for the TV, the application and the servers, check for updates, state of the services, **Refresh** button in the Music Assistant server card (runs the checks again without leaving the settings), logs, diagnostics, diagnostic report, reset |
 
 ### Diagnostic report
@@ -120,6 +120,31 @@ If the start-up fails or stays blocked for more than 30 seconds, a **Diag** butt
 3. Enter the name and the password, then the two-factor code if it is asked for.
 
 With an `http` address, the password travels unencrypted on your network.
+
+### Notifications on screen
+
+Home Assistant can show a message on the player: a banner at the top of the screen, with a scrolling text. The option is **off at first**: turn it on in **Settings > Connections > Home Assistant > Notifications on screen**.
+
+In an automation, send a **persistent notification** whose identifier starts with `musiconlan_`:
+
+```yaml
+action: persistent_notification.create
+data:
+  notification_id: musiconlan_alerte_20s_door
+  title: Front door
+  message: The door was left open
+```
+
+- Level: `info`, `alerte` (alert) or `urgence` (urgent), right after `musiconlan_`.
+- Optional duration: `20s` (10 seconds otherwise). The text always scrolls at least once in full.
+- The rest of the identifier is free: two different identifiers make two messages.
+
+With an **administrator** account, the event `musiconlan_notify` also works, with the data `title`, `message`, `level` and `duration`. An account without administrator rights is enough for persistent notifications.
+
+- **Back** or a click on the banner closes it.
+- Urgent messages go first and leave the screensaver; the others wait for it to end. Five messages at most wait their turn.
+- Nothing is shown while the application is closed. When it opens, only notifications less than 10 minutes old are shown.
+- The TV only reads: the notification stays in Home Assistant.
 
 ### 2.5 Light Scene
 

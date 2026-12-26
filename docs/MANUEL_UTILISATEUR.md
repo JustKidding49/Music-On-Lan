@@ -1,6 +1,6 @@
 # Music Assistant TV Player — Manuel utilisateur
 
-Version 0.8.0 · TV LG (testée sur webOS 5.x et 2.x)
+Version 0.9.0 · TV LG (testée sur webOS 5.x et 2.x)
 
 Music Assistant TV Player transforme votre TV LG en lecteur de votre serveur Music Assistant :
 elle joue la musique, affiche la pochette et les paroles, et pilote vos lumières Home Assistant.
@@ -100,7 +100,7 @@ Ouvrez les réglages avec le bouton en haut à droite, à côté de l’heure.
 | **Date et météo** | Format de la date et de l’heure, icône météo, température, source (Open-Meteo avec une ville, ou Home Assistant). Données météo : [Open-Meteo.com](https://open-meteo.com/), sous licence CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) |
 | **Light Scene** | Lumières de chaque scène (nécessite Home Assistant connecté) |
 | **Accessibilité** | Taille du texte, contraste renforcé |
-| **Langue et région** | Automatique, français, anglais, espagnol, allemand, italien, portugais (Brésil) |
+| **Langue et région** | Automatique, français, anglais, espagnol, allemand, italien, portugais (Brésil), russe, turc, indonésien, vietnamien, polonais, néerlandais, hongrois, chinois simplifié, japonais, coréen |
 | **Aide et maintenance** | Fiches de la TV, de l’application et des serveurs, recherche de mise à jour, état des services, bouton **Actualiser** dans la fiche du serveur Music Assistant (relance les vérifications sans quitter les réglages), journaux, diagnostic, rapport de diagnostic, réinitialisation |
 
 ### Rapport de diagnostic
@@ -120,6 +120,31 @@ Si le démarrage échoue ou reste bloqué plus de 30 secondes, un bouton **Diag*
 3. Saisissez l’identifiant et le mot de passe, puis le code de double authentification s’il est demandé.
 
 Avec une adresse `http`, le mot de passe circule sans chiffrement sur votre réseau.
+
+### Notifications à l’écran
+
+Home Assistant peut afficher un message sur le lecteur : un bandeau en haut de l’écran, avec un texte défilant. L’option est **désactivée au départ** : activez-la dans **Réglages > Connexions > Home Assistant > Notifications à l’écran**.
+
+Dans une automatisation, envoyez une **notification persistante** dont l’identifiant commence par `musiconlan_` :
+
+```yaml
+action: persistent_notification.create
+data:
+  notification_id: musiconlan_alerte_20s_porte
+  title: Porte d’entrée
+  message: La porte est restée ouverte
+```
+
+- Niveau : `info`, `alerte` ou `urgence`, juste après `musiconlan_`.
+- Durée facultative : `20s` (10 secondes sans précision). Le texte défile toujours au moins une fois en entier.
+- La suite de l’identifiant est libre : deux identifiants différents font deux messages.
+
+Avec un compte **administrateur**, l’événement `musiconlan_notify` fonctionne aussi, avec les données `title`, `message`, `level` et `duration`. Un compte sans droits d’administrateur suffit pour les notifications persistantes.
+
+- **Retour** ou un clic sur le bandeau le ferme.
+- Les urgences passent devant et sortent de l’écran de veille ; les autres messages attendent son arrêt. Cinq messages au plus patientent.
+- Rien ne s’affiche si l’application est fermée. À son ouverture, seules les notifications de moins de 10 minutes sont montrées.
+- La TV ne fait que lire : la notification reste dans Home Assistant.
 
 ### 2.5 Light Scene
 

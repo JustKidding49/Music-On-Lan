@@ -1,6 +1,6 @@
 # Music On LAN: Privacy policy
 
-*Version of 2026-12-25. English first, [version française plus bas](#politique-de-confidentialité).*
+*Version of 2026-12-26. English first, [version française plus bas](#politique-de-confidentialité).*
 
 Music On LAN is an application for LG webOS TVs. It plays the music of **your own Music Assistant server** on your local network. This page says what the application keeps, what it sends and to whom.
 
@@ -13,6 +13,7 @@ Stored in a private folder of the application, only readable by it:
 - **Music Assistant server:** its address and ports, the user name used to sign in, and the **access token** that the server gives after sign-in. Your **password is not kept**: it is held in a private file only while the sign-in request is running, then erased as soon as the server answers.
 - **Player identity and pairing:** a key pair that identifies this TV as a player to the server, and the pairing key agreed with it.
 - **Home Assistant (optional):** its address and a refresh key. Your Home Assistant password is used once to sign in and is never stored.
+- **Home Assistant notifications (optional, off by default):** when turned on, the application reads the notifications addressed to it (identifier starting with `musiconlan_`, or the `musiconlan_notify` event) and shows them. They are held in memory only while waiting to be shown, never stored and never sent elsewhere.
 - **Light scenes (optional):** the scenes you create (names, lights and colors).
 - **Settings:** language, display style, screensaver, clock and date options, accessibility choices.
 - **Technical information about the TV** (model, webOS version) used to choose how the application runs. It stays on the TV. Your Music Assistant server only receives what any player announces: the player name (with the TV name), the manufacturer and product name ("LG Electronics", "LG webOS TV") and the application version.
@@ -34,7 +35,7 @@ If you send that e-mail, the developer receives your e-mail address with it. The
 | To | What | Why |
 | --- | --- | --- |
 | **Your Music Assistant server** (address you enter) | Your user name and password at sign-in, then the access token; player commands; the audio connection (Sendspin); the player name, which starts with `MoL-LG-Player_` followed by the TV name | Sign in, browse and play your music |
-| **Your Home Assistant server** (optional, address you enter) | Your sign-in, then the refresh key; light and weather requests | Light scenes and weather |
+| **Your Home Assistant server** (optional, address you enter) | Your sign-in, then the refresh key; light and weather requests; if notifications are on, a permanent connection that reads them | Light scenes, weather and notifications |
 | **Open-Meteo** (`open-meteo.com`, optional) | The city name you type to search, then the coordinates (about 1 km precision) of the city you choose | Weather on the clock screen. Used only if you choose a city; Home Assistant can provide the weather instead |
 | **Servers hosting cover art** | The request for each cover image, from the TV | Show covers. The addresses come from your Music Assistant server |
 
@@ -66,7 +67,7 @@ If the application's data use changes, this policy is updated before the new ver
 
 # Politique de confidentialité
 
-*Version du 25 décembre 2026.*
+*Version du 26 décembre 2026.*
 
 Music On LAN est une application pour TV LG webOS. Elle lit la musique de **votre propre serveur Music Assistant**, sur votre réseau local. Cette page indique ce que l'application conserve, ce qu'elle envoie et à qui.
 
@@ -79,6 +80,7 @@ Conservé dans un dossier privé de l'application, lisible par elle seule :
 - **Serveur Music Assistant :** son adresse et ses ports, l'identifiant utilisé pour se connecter et le **jeton d'accès** donné par le serveur après la connexion. Votre **mot de passe n'est pas conservé** : il reste dans un fichier privé le temps de la requête de connexion, puis il est effacé dès que le serveur répond.
 - **Identité du lecteur et appairage :** une paire de clés qui identifie cette TV comme lecteur auprès du serveur, et la clé d'appairage convenue avec lui.
 - **Home Assistant (facultatif) :** son adresse et une clé de renouvellement. Votre mot de passe Home Assistant sert une fois à se connecter et n'est jamais conservé.
+- **Notifications de Home Assistant (facultatif, désactivé au départ) :** une fois l’option activée, l’application lit les notifications qui lui sont adressées (identifiant commençant par `musiconlan_`, ou événement `musiconlan_notify`) et les affiche. Elles ne restent en mémoire que le temps d’être affichées, ne sont jamais enregistrées ni envoyées ailleurs.
 - **Scènes lumineuses (facultatif) :** les scènes que vous créez (noms, lumières et couleurs).
 - **Réglages :** langue, style d'affichage, veille, options de l'horloge et de la date, choix d'accessibilité.
 - **Informations techniques sur la TV** (modèle, version de webOS) servant à choisir le mode de fonctionnement. Elles restent sur la TV. Votre serveur Music Assistant reçoit seulement ce que tout lecteur annonce : le nom du lecteur (avec le nom de la TV), le fabricant et le nom du produit (« LG Electronics », « LG webOS TV ») et la version de l'application.
@@ -100,7 +102,7 @@ Si vous envoyez cet e-mail, le développeur reçoit avec lui votre adresse e-mai
 | Vers | Quoi | Pourquoi |
 | --- | --- | --- |
 | **Votre serveur Music Assistant** (adresse saisie par vous) | Identifiant et mot de passe à la connexion, puis le jeton d'accès ; commandes du lecteur ; la liaison audio (Sendspin) ; le nom du lecteur, qui commence par `MoL-LG-Player_` suivi du nom de la TV | Se connecter, parcourir et lire votre musique |
-| **Votre serveur Home Assistant** (facultatif, adresse saisie par vous) | Votre connexion, puis la clé de renouvellement ; demandes de lumières et de météo | Scènes lumineuses et météo |
+| **Votre serveur Home Assistant** (facultatif, adresse saisie par vous) | Votre connexion, puis la clé de renouvellement ; demandes de lumières et de météo ; si les notifications sont activées, une liaison permanente qui les lit | Scènes lumineuses, météo et notifications |
 | **Open-Meteo** (`open-meteo.com`, facultatif) | Le nom de la ville que vous tapez pour chercher, puis les coordonnées (précision d'environ 1 km) de la ville choisie | Météo sur l'écran de l'horloge. Utilisé seulement si vous choisissez une ville ; Home Assistant peut fournir la météo à la place |
 | **Serveurs hébergeant les pochettes** | La demande de chaque image de pochette, depuis la TV | Afficher les pochettes. Les adresses viennent de votre serveur Music Assistant |
 
