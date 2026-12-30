@@ -1,6 +1,6 @@
 # Third-party notices
 
-Music On LAN is licensed under **GPL-3.0-only** (see [LICENSE](LICENSE)). The package includes the following third-party components. The license text of each one is also shipped inside the package, next to the component.
+Music On LAN is the property of its author, all rights reserved (see the file `LICENSE.txt` shipped with the application, `LICENSE` in the source code). The package includes the following third-party components, which keep their own licenses. The license text of each one is also shipped inside the package, next to the component.
 
 ## Components included in the package
 
@@ -59,13 +59,13 @@ SOFTWARE.
 
 qrcode-generator 1.4.4, Copyright (c) 2009 Kazuhiko Arase, MIT license (text above). Source: <https://github.com/kazuhikoarase/qrcode-generator>. The word "QR Code" is a registered trademark of DENSO WAVE INCORPORATED.
 
+## Clock filter
+
+`service/sendspin-time-filter.js` uses ideas and names of the time filter of the Sendspin libraries, aiosendspin and sendspin-js (<https://github.com/Sendspin>, Copyright Sendspin Protocol Authors), Apache License 2.0. It has been changed: the estimate is computed in another way. The text of the license is in `APACHE-2.0.txt`.
+
 ## Provided by the TV, not included
 
 The webos-service module and the web engine are provided by LG webOS on the TV.
-
-## Not in the package
-
-lamejs (LGPL-3.0) is used only by a development tool on the computer and is not part of the TV package.
 
 ## Names
 
